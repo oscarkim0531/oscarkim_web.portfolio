@@ -10,14 +10,13 @@
   --line-soft: rgb(0 0 0 / 12%);
 
   --sans: "neue-haas-grotesk-text", "pretendard", "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
-  --serif: "Iowan Old Style", "Times New Roman", "AppleMyungjo", serif;
   --display: "neue-haas-grotesk-display", var(--sans);
   --label: clamp(.6875rem, .66rem + .05vw, .75rem);
   --ui: clamp(.8125rem, .78rem + .06vw, .875rem);
   --body: clamp(.9375rem, .9rem + .08vw, 1rem);
   --lead: clamp(1.125rem, 1rem + .4vw, 1.5rem);
   --title: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-  --wordmark: clamp(2rem, 1.8rem + 3.7vw, 6rem);
+  --wordmark: clamp(18rem, 39cqi, 35rem);
   --tight: 1.1;
   --normal: 1.45;
   --reading: 1.65;
@@ -196,14 +195,15 @@ main:focus, .detail-project:focus { outline: none }
   padding-block: var(--page-pad) var(--section);
 }
 .masthead { padding-block: var(--xxl) var(--section) }
-.masthead h1, #profile h1, .detail-title {
+#profile h1, .detail-title {
   font: 500 var(--title)/var(--tight) var(--display);
   letter-spacing: var(--display-tracking);
   margin-left: -.045em;
 }
-.masthead h1 { font-size: min(var(--wordmark), 14cqi); white-space: nowrap }
+.masthead h1 { width: min(100%, var(--wordmark)) }
 .masthead > div { align-items: baseline; margin-top: var(--lg) }
-.masthead em { font: italic var(--lead)/var(--normal) var(--serif); letter-spacing: -.02em }
+/* Adobe maps Display 45 Light to 400 and 55 Roman to 500. */
+.masthead p { font: 400 var(--body)/var(--normal) var(--display); letter-spacing: normal }
 .masthead .micro-label { color: var(--muted) }
 .selection-heading {
   font-size: var(--ui);
@@ -665,7 +665,7 @@ body.is-lightbox-open {
     padding: 2.5mm 8mm;
     border: var(--print-rule);
     border-radius: 50%;
-    font-family: var(--serif);
+    font-family: var(--sans);
     font-size: 14pt;
     font-style: italic;
   }
@@ -680,7 +680,7 @@ body.is-lightbox-open {
 
   .print-index__heading p {
     margin-bottom: 4mm;
-    font-family: var(--serif);
+    font-family: var(--sans);
     font-size: 10pt;
     font-style: italic;
   }
@@ -779,7 +779,7 @@ body.is-lightbox-open {
 
   .print-project-opener__discipline {
     margin: 8mm 0 0 20mm;
-    font-family: var(--serif);
+    font-family: var(--sans);
     font-size: 9pt;
     font-style: italic;
   }
@@ -832,7 +832,7 @@ body.is-lightbox-open {
   }
 
   .print-project-section-heading p:last-child {
-    font-family: var(--serif);
+    font-family: var(--sans);
     font-style: italic;
     text-align: right;
   }
@@ -931,7 +931,7 @@ body.is-lightbox-open {
 
   .print-closing > p {
     align-self: center;
-    font-family: var(--serif);
+    font-family: var(--sans);
     font-size: 20pt;
     font-style: italic;
   }

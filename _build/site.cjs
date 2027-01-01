@@ -70,7 +70,7 @@ function page({ path, tab, title, description, category, content, cover }) {
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Light_Trans_110.png" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Dark_Trans_110.png" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=3.3">
+  <link rel="stylesheet" href="/style.css?v=3.4">
   <script>
     // One Adobe kit supplies both Latin families and dynamic Korean subsets.
     (function () {
@@ -118,8 +118,8 @@ page({
   path: "/", tab: "Home", title: "Oscar Kim", cover: selected[0].cover,
   description: "서울에서 그래픽 디자인을 하는 Oscar Kim의 작업을 모은 그래픽 신택스입니다.",
   content: `<div class="masthead" lang="en">
-    <h1>graphic-syntax</h1>
-    <div><em>Form, Structure, and Meaning.</em><span class="micro-label">Seoul, South Korea</span></div>
+    <h1><img src="/assets/wordmark-geometric.svg" width="1732" height="714" alt="graphic-syntax"></h1>
+    <div><p>Form, Structure, and Meaning.</p><span class="micro-label">Seoul, South Korea</span></div>
   </div>
   <section aria-labelledby="selection" lang="en">
     <div class="selection-heading">
