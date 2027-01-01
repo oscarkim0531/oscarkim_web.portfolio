@@ -1,12 +1,12 @@
-const CANCELLATION_ASSET_ROOT = "./2026_Graphic_Cancellation-Terms/Web-Images";
-const TEORO_ASSET_ROOT = "./2026_Branding_터로(TEORO)";
-const AFTER_EVENT_ASSET_ROOT = "./2025_Photography_After-Event/Web-Images";
-const VISUAL_DISASTER_ASSET_ROOT = "./2025_Graphic_Visual-Disaster/Web-Images";
-const STRATUM_ASSET_ROOT = "./2026_Branding_Stratum/Web-Images";
-const SCHOOL_YEAR_INBOX_ASSET_ROOT = "./2026_Editorial_A-School-Year-in-the-Inbox/Web-Images";
-const TYPOGRAPHY_MOTION_ASSET_ROOT = "./2025_Video:Motion_Typography-Motion/Web-Images";
-const FORMATIVE_COMPOSITION_ASSET_ROOT = "./2025_Video:Motion_Formative-Composition/Web-Images";
-const THE_SHAPE_OF_WATER_ASSET_ROOT = "./2025_Video:Motion_The-Shape-of-Water/Web-Images";
+const CANCELLATION_ASSET_ROOT = "/2026_Graphic_Cancellation-Terms/Web-Images";
+const TEORO_ASSET_ROOT = "/2026_Branding_터로(TEORO)";
+const AFTER_EVENT_ASSET_ROOT = "/2025_Photography_After-Event/Web-Images";
+const VISUAL_DISASTER_ASSET_ROOT = "/2025_Graphic_Visual-Disaster/Web-Images";
+const STRATUM_ASSET_ROOT = "/2026_Branding_Stratum/Web-Images";
+const SCHOOL_YEAR_INBOX_ASSET_ROOT = "/2026_Editorial_A-School-Year-in-the-Inbox/Web-Images";
+const TYPOGRAPHY_MOTION_ASSET_ROOT = "/2025_Video:Motion_Typography-Motion/Web-Images";
+const FORMATIVE_COMPOSITION_ASSET_ROOT = "/2025_Video:Motion_Formative-Composition/Web-Images";
+const THE_SHAPE_OF_WATER_ASSET_ROOT = "/2025_Video:Motion_The-Shape-of-Water/Web-Images";
 
 const projects = [
   {
@@ -818,23 +818,6 @@ const categories = {
   "video-motion": { label: "Video/Motion" }
 };
 
-const projectGrid = document.querySelector("#project-grid");
-const projectDetail = document.querySelector("#project-detail");
-const viewTitle = document.querySelector("#view-title");
-const categoryLinks = [...document.querySelectorAll(".category-link")];
-const announcer = document.querySelector("#app-announcer");
-const workView = document.querySelector("#work-view");
-const printPortfolio = document.querySelector("#print-portfolio");
-const imageLightbox = document.querySelector("#image-lightbox");
-const imageLightboxImage = document.querySelector("#image-lightbox-image");
-const imageLightboxClose = document.querySelector("[data-image-lightbox-close]");
-
-let activeCategory = "all";
-let activeProjectId = null;
-let previousRouteWasDetail = false;
-let listScrollPosition = 0;
-let imageLightboxTrigger = null;
-
 function twoDigits(value) {
   return String(value).padStart(2, "0");
 }
@@ -848,7 +831,7 @@ function projectCardVisualMarkup(project, index) {
     <img
       class="project-card__image"
       src="${project.cover.src}"
-      alt="${project.cover.alt || ""}"
+      alt="${project.cover.alt || project.images?.[0]?.alt || ""}"
       width="${project.cover.width || 2250}"
       height="${project.cover.height || 2813}"
       ${loadingAttributes}
@@ -1517,6 +1500,7 @@ function printPageMarkup(page, pageNumber, totalPages) {
 }
 
 function renderPrintPortfolio() {
+  const printPortfolio = document.querySelector("#print-portfolio");
   if (!printPortfolio) return;
 
   const orderedProjects = [...projects].sort((a, b) => (
@@ -1601,7 +1585,7 @@ function projectCardMarkup(project, index) {
     <article class="project-card-wrap">
       <a
         class="project-card"
-        href="#project/${activeCategory}/${project.id}"
+        href="${projectURL(project)}"
         data-project-id="${project.id}"
       >
         <div class="project-card__media" style="--project-cover-background: ${project.cover.background || "var(--paper-deep)"}">
@@ -1628,7 +1612,7 @@ function projectCardMarkup(project, index) {
   `;
 }
 
-function getVisibleProjects() {
+function getVisibleProjects(activeCategory = "all") {
   const visibleProjects = activeCategory === "all"
     ? [...projects]
     : projects.filter((project) => project.categories.includes(activeCategory));
@@ -1639,64 +1623,7 @@ function getVisibleProjects() {
   ));
 }
 
-function updateCategoryNavigation() {
-  let activeLink = null;
-
-  categoryLinks.forEach((link) => {
-    const category = link.dataset.category;
-    const isActive = category === activeCategory;
-    const count = category === "all"
-      ? projects.length
-      : projects.filter((project) => project.categories.includes(category)).length;
-
-    link.classList.toggle("is-active", isActive);
-    if (isActive) {
-      activeLink = link;
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-    link.querySelector(".category-link__count").textContent = twoDigits(count);
-  });
-
-  if (activeLink && window.matchMedia?.("(max-width: 900px)")?.matches) {
-    requestAnimationFrame(() => {
-      activeLink.scrollIntoView({
-        behavior: "auto",
-        block: "nearest",
-        inline: "nearest"
-      });
-    });
-  }
-}
-
-function renderIndex({ focusReturnedProject = false } = {}) {
-  const category = categories[activeCategory];
-  const visibleProjects = getVisibleProjects();
-
-  projectDetail.hidden = true;
-  projectDetail.innerHTML = "";
-  projectGrid.hidden = false;
-  viewTitle.hidden = false;
-  workView.setAttribute("aria-labelledby", "view-title");
-
-  viewTitle.textContent = category.label;
-  projectGrid.setAttribute("aria-label", `${category.label} 프로젝트 ${visibleProjects.length}개`);
-  projectGrid.innerHTML = visibleProjects.map(projectCardMarkup).join("");
-
-  updateCategoryNavigation();
-  document.title = `${category.label} — Oscar Kim`;
-  announcer.textContent = `${category.label} 카테고리, 프로젝트 ${visibleProjects.length}개`;
-
-  if (focusReturnedProject && activeProjectId) {
-    requestAnimationFrame(() => {
-      const returningCard = projectGrid.querySelector(`[data-project-id="${activeProjectId}"]`);
-      if (returningCard) returningCard.focus({ preventScroll: true });
-    });
-  }
-}
-
-function renderDetail(project) {
+function projectDetailMarkup(project) {
   const isCancellationTerms = project.detailLayout === "cancellation-terms";
   const isAfterEvent = project.detailLayout === "after-event";
   const isTeoro = project.detailLayout === "teoro";
@@ -1758,18 +1685,14 @@ function renderDetail(project) {
       ${detailCreditsMarkup(project)}
     `;
 
-  projectGrid.hidden = true;
-  viewTitle.hidden = true;
-  projectDetail.hidden = false;
-  workView.setAttribute("aria-labelledby", "detail-title");
-  projectDetail.innerHTML = `
+  return `
     <article class="${detailProjectClass}" id="detail-project" tabindex="-1" aria-labelledby="detail-title">
       <div class="detail-toolbar" lang="en">
         <a
           class="detail-back"
-          href="#category/${activeCategory}"
+          href="/works/"
           data-detail-back
-          aria-label="Back to ${categories[activeCategory].label} project list"
+          aria-label="Back to All Works"
           lang="en"
         >
           <span class="detail-back__arrow" aria-hidden="true">←</span>
@@ -1781,197 +1704,165 @@ function renderDetail(project) {
     </article>
   `;
 
-  updateCategoryNavigation();
-  document.title = `${project.title} — Oscar Kim`;
-  announcer.textContent = `${project.title} 프로젝트 상세 페이지`;
+}
 
-  requestAnimationFrame(() => {
-    const detailProject = document.querySelector("#detail-project");
-    if (detailProject) detailProject.focus({ preventScroll: true });
+function projectURL(project) {
+  const slug = project.id === "teoro-branding" ? "teoro" : project.id;
+  return `/projects/${slug}/`;
+}
+
+function categoryURL(category) {
+  return category === "all" ? "/works/" : `/works/${category}/`;
+}
+
+// Keep links shared before the move to graphic-syntax.com working.
+function redirectLegacyLink() {
+  const [, route, ...parts] = location.hash.split(/[#/]/);
+  if (route === "category" && Object.hasOwn(categories, parts[0])) {
+    location.replace(categoryURL(parts[0]));
+  } else if (route === "project") {
+    const project = projects.find(item => item.id === parts.at(-1));
+    location.replace(project ? projectURL(project) : "/works/");
+  }
+}
+
+function setupNavigation() {
+  redirectLegacyLink();
+  window.addEventListener("hashchange", redirectLegacyLink);
+
+  const links = [...document.querySelectorAll(".category-link")];
+  const back = document.querySelector("[data-detail-back]");
+  const origin = document.referrer && new URL(document.referrer);
+  if (back && origin && origin.origin === location.origin) {
+    const source = links.find(link => link.pathname === origin.pathname);
+    if (source || ["/", "/about/"].includes(origin.pathname)) {
+      back.href = origin.href;
+      back.setAttribute("aria-label", "이전 페이지로 돌아가기");
+      links.forEach(link => {
+        link.classList.toggle("is-active", link === source);
+        if (link !== source) link.removeAttribute("aria-current");
+      });
+    }
+  }
+
+  function selectLink(link) {
+    links.forEach(item => {
+      item.classList.toggle("is-active", item === link);
+      if (item === link) item.setAttribute("aria-current", "location");
+      else item.removeAttribute("aria-current");
+    });
+    if (link && matchMedia("(max-width: 900px)").matches) {
+      const nav = link.parentElement;
+      nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+    }
+  }
+  if (document.body.classList.contains("about")) {
+    const sections = links.map(link => document.querySelector(link.hash));
+    function update() {
+      const target = links.find(link => link.hash === location.hash);
+      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = end ? links.length - 1 :
+        Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= offset + 8));
+      const active = target || links[current];
+      if (!active.classList.contains("is-active")) selectLink(active);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("hashchange", update);
+    window.addEventListener("pageshow", update);
+  } else {
+    const selected = links.find(link => link.classList.contains("is-active"));
+    if (selected) selectLink(selected);
+  }
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && back && !document.querySelector("dialog[open]")) back.click();
   });
 }
 
-function readRoute() {
-  let hash = "";
+function setupLightbox() {
+  const imageLightbox = document.querySelector("#image-lightbox");
+  const imageLightboxImage = document.querySelector("#image-lightbox-image");
+  const imageLightboxClose = document.querySelector("[data-image-lightbox-close]");
 
-  try {
-    hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
-  } catch {
-    return { type: "category", category: "all", isInvalid: true };
+  let imageLightboxTrigger = null;
+
+  function openImageLightbox(trigger) {
+    const image = trigger?.querySelector("img");
+
+    if (!image || !imageLightbox || !imageLightboxImage || imageLightbox.open) return;
+
+    imageLightboxTrigger = trigger;
+    imageLightboxImage.src = image.currentSrc || image.src;
+    imageLightboxImage.alt = image.alt;
+    document.body.classList.add("is-lightbox-open");
+    imageLightbox.showModal();
+    imageLightboxClose?.focus({ preventScroll: true });
   }
 
-  const [route, value, projectId] = hash.split("/");
+  function closeImageLightbox() {
+    if (!imageLightbox?.open) return;
+    imageLightbox.close();
+  }
 
-  if (route === "project" && value) {
-    const isLegacyRoute = !projectId;
-    const targetId = isLegacyRoute ? value : projectId;
-    const project = projects.find((item) => item.id === targetId);
-    const category = isLegacyRoute ? project?.categories[0] : value;
-    const hasValidContext = project && categories[category]
-      && (category === "all" || project.categories.includes(category));
+  document.addEventListener("click", (event) => {
+    const lightboxTrigger = event.target.closest?.("[data-image-lightbox-trigger]");
+    const lightboxClose = event.target.closest?.("[data-image-lightbox-close]");
+    const isModifiedClick = event.button !== 0
+      || event.metaKey
+      || event.ctrlKey
+      || event.shiftKey
+      || event.altKey;
 
-    if (hasValidContext) {
-      return { type: "project", project, category, isLegacyRoute };
+    if (isModifiedClick) return;
+
+    if (lightboxTrigger) {
+      event.preventDefault();
+      openImageLightbox(lightboxTrigger);
+      return;
     }
-  }
 
-  if (route === "category" && value && categories[value]) {
-    return { type: "category", category: value };
-  }
-
-  return { type: "category", category: "all", isInvalid: Boolean(hash) };
-}
-
-function renderRoute({ isInitial = false } = {}) {
-  const route = readRoute();
-  const wasDetail = previousRouteWasDetail;
-  const previousCategory = activeCategory;
-  let shouldRestoreListScroll = false;
-
-  if (route.isInvalid) {
-    history.replaceState(null, "", "#category/all");
-  }
-
-  if (route.type === "project") {
-    previousRouteWasDetail = true;
-    activeCategory = route.category;
-    activeProjectId = route.project.id;
-    if (Number.isFinite(history.state?.listScrollPosition)) {
-      listScrollPosition = history.state.listScrollPosition;
+    if (lightboxClose) {
+      event.preventDefault();
+      closeImageLightbox();
+      return;
     }
-    if (route.isLegacyRoute) {
-      history.replaceState(
-        history.state,
-        "",
-        `#project/${activeCategory}/${route.project.id}`
-      );
+
+  });
+
+  imageLightbox?.addEventListener("click", (event) => {
+    if (event.target === imageLightbox || event.target.classList.contains("image-lightbox__stage")) {
+      closeImageLightbox();
     }
-    renderDetail(route.project);
-  } else {
-    previousRouteWasDetail = false;
-    activeCategory = route.category;
-    shouldRestoreListScroll = wasDetail && previousCategory === activeCategory && !isInitial;
-    renderIndex({ focusReturnedProject: shouldRestoreListScroll });
-  }
+  });
 
-  if (!isInitial) {
-    requestAnimationFrame(() => {
-      window.scrollTo({
-        top: shouldRestoreListScroll ? listScrollPosition : 0,
-        behavior: "auto"
-      });
-    });
-  }
+  imageLightbox?.addEventListener("close", () => {
+    document.body.classList.remove("is-lightbox-open");
+    imageLightboxImage?.removeAttribute("src");
+    if (imageLightboxImage) imageLightboxImage.alt = "";
+    imageLightboxTrigger?.focus({ preventScroll: true });
+    imageLightboxTrigger = null;
+  });
+
 }
 
-function openImageLightbox(trigger) {
-  const image = trigger?.querySelector("img");
-
-  if (!image || !imageLightbox || !imageLightboxImage || imageLightbox.open) return;
-
-  imageLightboxTrigger = trigger;
-  imageLightboxImage.src = image.currentSrc || image.src;
-  imageLightboxImage.alt = image.alt;
-  document.body.classList.add("is-lightbox-open");
-  imageLightbox.showModal();
-  imageLightboxClose?.focus({ preventScroll: true });
+if (typeof document === "undefined") {
+  module.exports = {
+    categories, getVisibleProjects, projectURL, categoryURL,
+    projectCardMarkup, projectDetailMarkup, twoDigits
+  };
+} else {
+  setupNavigation();
+  const title = document.querySelector(".masthead h1");
+  if (title) {
+    // Fit the live wordmark even when the visitor uses a wider fallback font.
+    new ResizeObserver(([entry]) => {
+      title.style.fontSize = "";
+      if (title.scrollWidth > entry.contentRect.width) {
+        const size = parseFloat(getComputedStyle(title).fontSize);
+        title.style.fontSize = size * entry.contentRect.width / title.scrollWidth + "px";
+      }
+    }).observe(title.parentElement);
+  }
+  setupLightbox();
+  window.addEventListener("beforeprint", renderPrintPortfolio);
 }
-
-function closeImageLightbox() {
-  if (!imageLightbox?.open) return;
-  imageLightbox.close();
-}
-
-document.addEventListener("click", (event) => {
-  const projectCard = event.target.closest?.(".project-card");
-  const detailBack = event.target.closest?.("[data-detail-back]");
-  const lightboxTrigger = event.target.closest?.("[data-image-lightbox-trigger]");
-  const lightboxClose = event.target.closest?.("[data-image-lightbox-close]");
-  const isModifiedClick = event.button !== 0
-    || event.metaKey
-    || event.ctrlKey
-    || event.shiftKey
-    || event.altKey;
-
-  if (isModifiedClick) return;
-
-  if (lightboxTrigger) {
-    event.preventDefault();
-    openImageLightbox(lightboxTrigger);
-    return;
-  }
-
-  if (lightboxClose) {
-    event.preventDefault();
-    closeImageLightbox();
-    return;
-  }
-
-  if (projectCard) {
-    event.preventDefault();
-    listScrollPosition = window.scrollY;
-    history.pushState(
-      {
-        view: "project",
-        fromList: true,
-        originCategory: activeCategory,
-        listScrollPosition
-      },
-      "",
-      projectCard.getAttribute("href")
-    );
-    renderRoute();
-    return;
-  }
-
-  if (detailBack) {
-    event.preventDefault();
-    returnToProjectList();
-  }
-});
-
-imageLightbox?.addEventListener("click", (event) => {
-  if (event.target === imageLightbox || event.target.classList.contains("image-lightbox__stage")) {
-    closeImageLightbox();
-  }
-});
-
-imageLightbox?.addEventListener("close", () => {
-  document.body.classList.remove("is-lightbox-open");
-  imageLightboxImage?.removeAttribute("src");
-  if (imageLightboxImage) imageLightboxImage.alt = "";
-  imageLightboxTrigger?.focus({ preventScroll: true });
-  imageLightboxTrigger = null;
-});
-
-function returnToProjectList() {
-  const canReturnThroughHistory = history.state?.view === "project"
-    && history.state?.fromList
-    && history.state?.originCategory === activeCategory;
-
-  if (canReturnThroughHistory) {
-    history.back();
-    return;
-  }
-
-  history.replaceState(null, "", `#category/${activeCategory}`);
-  renderRoute();
-}
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && imageLightbox?.open) return;
-
-  if (event.key === "Escape" && previousRouteWasDetail) {
-    returnToProjectList();
-  }
-});
-
-window.addEventListener("hashchange", () => renderRoute());
-window.addEventListener("beforeprint", renderPrintPortfolio);
-
-if (!window.location.hash) {
-  history.replaceState(null, "", "#category/all");
-}
-
-renderRoute({ isInitial: true });
-renderPrintPortfolio();
