@@ -69,7 +69,18 @@ function page({ path, tab, title, description, category, content, cover }) {
   ${cover ? `<meta property="og:image" content="${domain + cover.src}">` : ""}
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Light_Trans_110.png" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Dark_Trans_110.png" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="/style.css?v=3.2">${tab === "About" ? '\n  <link rel="stylesheet" href="/about/cv.css?v=3.2">' : ""}
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=3.3">
+  <script>
+    // One Adobe kit supplies both Latin families and dynamic Korean subsets.
+    (function () {
+      const kit = document.createElement("script");
+      kit.src = "https://use.typekit.net/tvl7hkg.js";
+      kit.async = true;
+      kit.onload = () => window.Typekit?.load({ kitId: "tvl7hkg", async: true, scriptTimeout: 3000 });
+      document.head.appendChild(kit);
+    })();
+  </script>${tab === "About" ? '\n  <link rel="stylesheet" href="/about/cv.css?v=3.2">' : ""}
   <script defer src="/script.js?v=3.2"></script>
 </head>
 <body class="${tab.toLowerCase()}">

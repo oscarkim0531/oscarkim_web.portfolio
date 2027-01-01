@@ -9,9 +9,9 @@
   --line: rgb(0 0 0 / 23%);
   --line-soft: rgb(0 0 0 / 12%);
 
-  --sans: "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
+  --sans: "neue-haas-grotesk-text", "pretendard", "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
   --serif: "Iowan Old Style", "Times New Roman", "AppleMyungjo", serif;
-  --display: var(--sans);
+  --display: "neue-haas-grotesk-display", var(--sans);
   --label: clamp(.6875rem, .66rem + .05vw, .75rem);
   --ui: clamp(.8125rem, .78rem + .06vw, .875rem);
   --body: clamp(.9375rem, .9rem + .08vw, 1rem);
@@ -197,7 +197,7 @@ main:focus, .detail-project:focus { outline: none }
 }
 .masthead { padding-block: var(--xxl) var(--section) }
 .masthead h1, #profile h1, .detail-title {
-  font: 400 var(--title)/var(--tight) var(--display);
+  font: 500 var(--title)/var(--tight) var(--display);
   letter-spacing: var(--display-tracking);
   margin-left: -.045em;
 }
@@ -265,7 +265,7 @@ main:focus, .detail-project:focus { outline: none }
 .image-led-statement, .image-led-caption { width: min(100%, 42rem); margin-top: var(--section) }
 .image-led-statement { margin-bottom: var(--section) }
 .image-led-statement__title {
-  font: italic var(--lead)/var(--normal) var(--serif);
+  font: 500 var(--lead)/var(--normal) var(--sans);
   margin-bottom: var(--xl);
 }
 .image-led-statement__language {
