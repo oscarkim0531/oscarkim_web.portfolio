@@ -69,8 +69,8 @@ function page({ path, tab, title, description, category, content, cover }) {
   ${cover ? `<meta property="og:image" content="${domain + cover.src}">` : ""}
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Light_Trans_110.png" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Dark_Trans_110.png" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="/style.css?v=3.0">${tab === "About" ? '\n  <link rel="stylesheet" href="/about/cv.css?v=3.1">' : ""}
-  <script defer src="/script.js?v=3.0"></script>
+  <link rel="stylesheet" href="/style.css?v=3.2">${tab === "About" ? '\n  <link rel="stylesheet" href="/about/cv.css?v=3.2">' : ""}
+  <script defer src="/script.js?v=3.2"></script>
 </head>
 <body class="${tab.toLowerCase()}">
   <a class="skip-link" href="#content">본문으로 바로가기</a>

@@ -175,9 +175,10 @@ main:focus, .detail-project:focus { outline: none }
   letter-spacing: normal;
 }
 .category-link__name { line-height: var(--normal) }
-.category-link.is-active .category-link__name {
-  font-family: var(--serif);
-  font-style: italic;
+.category-link.is-active {
+  background: var(--paper-deep);
+  box-shadow: var(--sm) 0 var(--paper-deep), calc(-1 * var(--sm)) 0 var(--paper-deep);
+  font-weight: 500;
 }
 .category-link.is-active .category-link__index { color: var(--ink) }
 @media (hover: hover) {

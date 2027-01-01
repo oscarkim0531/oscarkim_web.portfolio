@@ -1768,18 +1768,20 @@ function setupNavigation() {
 
   if (document.body.classList.contains("about")) {
     const sections = links.map(link => document.querySelector(link.hash));
+    const pane = document.querySelector(".work-view");
     function update() {
-      const top = document.querySelector(".site-header").getBoundingClientRect().bottom;
-      const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      const target = sections.findIndex(section => "#" + section.id === location.hash);
+      const inset = parseFloat(getComputedStyle(pane).scrollPaddingTop);
+      const top = pane.getBoundingClientRect().top + inset;
+      const end = pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 2;
+      const target = links.findIndex(link => link.hash === location.hash);
       const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= top + 2);
-      // Two destinations can share a scroll position on a tall screen.
-      const active = end && target >= current && target >= 0 ? target :
-        end && scrollY > 0 ? sections.length - 1 : Math.max(0, current);
+      // Short sections may share the final scroll position.
+      const active = end && target >= 0 && target >= current ? target :
+        end && pane.scrollTop > 0 ? sections.length - 1 : Math.max(0, current);
       if (!links[active].classList.contains("is-active")) selectLink(links[active]);
     }
-    ["scroll", "hashchange", "pageshow", "resize"].forEach(event =>
-      window.addEventListener(event, update, { passive: true }));
+    pane.addEventListener("scroll", update, { passive: true });
+    ["hashchange", "pageshow", "resize"].forEach(event => window.addEventListener(event, update));
   } else {
     const selected = links.find(link => link.classList.contains("is-active"));
     if (selected) selectLink(selected);

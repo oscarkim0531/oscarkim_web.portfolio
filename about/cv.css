@@ -15,7 +15,7 @@
   display: grid;
   grid-template-columns: var(--info-columns);
   gap: var(--gutter);
-  align-items: center;
+  align-items: first baseline;
   border-block-start: 1px solid var(--line-soft);
   padding-block: var(--row-pad);
 }
@@ -68,7 +68,13 @@
 }
 
 /* Keep the label aligned with the first entry, including multi-line lists. */
-.cv-group { align-items: first baseline }
+.profile-copy > p, .cv-group h3, #contact dt {
+  padding-inline-start: var(--md);
+}
+@container (width < 36rem) {
+  .profile-copy, .cv-group, #contact dl > div { padding-inline: var(--sm) }
+  .profile-copy > p, .cv-group h3, #contact dt { padding-inline-start: 0 }
+}
 .cv-group:has(.cv-tools) { align-items: start }
 .cv-group:has(.cv-tools) h3 { line-height: var(--icon) }
 .tool { position: relative }
@@ -99,7 +105,38 @@
   border: var(--xs) solid transparent;
   border-top-color: var(--paper-deep);
 }
-.tool [lang="ko"] { display: block; color: var(--muted); font-size: var(--label) }
 @media print {
   .tool [role="tooltip"] { display: none }
+}
+
+/* The header and index stay in their grid tracks during anchor navigation. */
+@media screen {
+  body.about {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100dvh;
+    overflow: clip;
+  }
+  .about .portfolio-shell {
+    width: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .about .sidebar { position: static; height: 100% }
+  .about .work-view {
+    overflow: auto;
+    scroll-padding-top: var(--page-pad);
+    scroll-behavior: smooth;
+  }
+}
+@media screen and (max-width: 58rem) {
+  .about .portfolio-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .about .sidebar { height: auto }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about .work-view { scroll-behavior: auto }
 }
