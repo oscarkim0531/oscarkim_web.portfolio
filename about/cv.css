@@ -84,8 +84,8 @@
   max-width: min(17rem, 85vw);
   padding: var(--sm) var(--md);
   border-radius: var(--xs);
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--ink);
+  background: var(--paper-deep);
   font-size: var(--ui);
   text-align: center;
   word-break: keep-all;
@@ -97,9 +97,9 @@
   left: calc(50% - var(--shift, 0px));
   transform: translateX(-50%);
   border: var(--xs) solid transparent;
-  border-top-color: var(--ink);
+  border-top-color: var(--paper-deep);
 }
-.tool [lang="ko"] { display: block; color: #ddd; font-size: var(--label) }
+.tool [lang="ko"] { display: block; color: var(--muted); font-size: var(--label) }
 @media print {
   .tool [role="tooltip"] { display: none }
 }

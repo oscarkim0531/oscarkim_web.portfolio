@@ -69,7 +69,7 @@ function page({ path, tab, title, description, category, content, cover }) {
   ${cover ? `<meta property="og:image" content="${domain + cover.src}">` : ""}
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Light_Trans_110.png" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Dark_Trans_110.png" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="/style.css?v=3.0">${tab === "About" ? '\n  <link rel="stylesheet" href="/about/cv.css?v=3.0">' : ""}
+  <link rel="stylesheet" href="/style.css?v=3.0">${tab === "About" ? '\n  <link rel="stylesheet" href="/about/cv.css?v=3.1">' : ""}
   <script defer src="/script.js?v=3.0"></script>
 </head>
 <body class="${tab.toLowerCase()}">
