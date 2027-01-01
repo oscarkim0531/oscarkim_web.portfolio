@@ -29,15 +29,21 @@ function sidebar(page, category) {
     : Object.entries(categories).map(([key, entry], i) =>
         sideLink(i, entry.label, categoryURL(key), twoDigits(getVisibleProjects(key).length), category === key));
 
+  const filter = category ? `
+      <button class="filter-toggle" type="button" aria-expanded="false" aria-controls="categories">
+        <span>${categories[category].label} <small>${twoDigits(getVisibleProjects(category).length)}</small></span>
+        <span class="filter-action">Categories</span>
+      </button>` : "";
+
   return `<aside class="sidebar" lang="en">
     <div class="sidebar__top">
       <p class="sidebar__label"><span>${label}</span><span>${about ? "Oscar Kim" : twoDigits(projects.length) + " Works"}</span></p>
-      <nav class="category-list" aria-label="${label}">${links.join("\n")}</nav>
+${filter}
+      <nav id="categories" class="category-list" aria-label="${label}">${links.join("\n")}</nav>
     </div>
     <div class="sidebar__footer">
-      <p>Graphic Design &amp; Visual Studies</p>
       <div class="sidebar__footer-meta">
-        <span>Based in Seoul</span><span>© 2027 Oscar Kim.<br>All rights reserved.</span>
+        <span>© 2027 Oscar Kim</span><span>Seoul, KR</span>
       </div>
     </div>
   </aside>`;
@@ -63,21 +69,23 @@ function page({ path, tab, title, description, category, content, cover }) {
   ${cover ? `<meta property="og:image" content="${domain + cover.src}">` : ""}
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Light_Trans_110.png" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Dark_Trans_110.png" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="/style.css?v=2.0">${tab === "About" ? '\n  <link rel="stylesheet" href="/about/cv.css">' : ""}
-  <script defer src="/script.js?v=2.0"></script>
+  <link rel="stylesheet" href="/style.css?v=3.0">${tab === "About" ? '\n  <link rel="stylesheet" href="/about/cv.css?v=3.0">' : ""}
+  <script defer src="/script.js?v=3.0"></script>
 </head>
 <body class="${tab.toLowerCase()}">
   <a class="skip-link" href="#content">본문으로 바로가기</a>
   <header class="site-header" lang="en">
-    <a class="identity" href="/" aria-label="Oscar Kim — Graphic Syntax home">
-      <img class="identity__mark" src="/Favicon/2026_oscar.design_Profile_Light_Trans_110.png" alt="" width="834" height="834">
-      <span class="identity__name">Oscar Kim</span>
-    </a>
-    <nav class="global-nav" aria-label="Main">
-      <span>${tab === "Home" ? "Graphic Design &amp; Visual Studies" : "graphic-syntax"}</span>
-      ${Object.entries(navigation).map(([name, href]) =>
-        `<a href="${href}"${tab === name ? ' aria-current="page"' : ""}>${name}</a>`).join("\n      ")}
-    </nav>
+    <div class="header-inner">
+      <a class="identity" href="/" aria-label="Oscar Kim — Graphic Syntax home">
+        <img class="identity__mark" src="/Favicon/2026_oscar.design_Profile_Light_Trans_110.png" alt="" width="834" height="834">
+        <span class="identity__name">Oscar Kim</span>
+      </a>
+      <nav class="global-nav" aria-label="Main">
+        <span>Graphic Design &amp; Visual Studies</span>
+        ${Object.entries(navigation).map(([name, href]) =>
+          `<a href="${href}"${tab === name ? ' aria-current="page"' : ""}>${name}</a>`).join("\n        ")}
+      </nav>
+    </div>
   </header>
   <div class="portfolio-shell">
     ${sidebar(tab, category)}

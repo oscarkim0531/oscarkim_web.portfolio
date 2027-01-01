@@ -1592,20 +1592,9 @@ function projectCardMarkup(project, index) {
           ${projectCardVisualMarkup(project, index)}
         </div>
         <div class="project-card__meta">
-          <div class="project-card__heading">
-            <strong class="project-card__title" lang="${project.titleLang || "en"}">${project.title}</strong>
-            <span class="project-card__arrow" aria-hidden="true">↗</span>
-          </div>
-          <dl class="project-card__details" lang="en">
-            <div>
-              <dt>Year</dt>
-              <dd>${project.year}</dd>
-            </div>
-            <div>
-              <dt>Type</dt>
-              <dd>${project.type}</dd>
-            </div>
-          </dl>
+          <strong class="project-card__title" lang="${project.titleLang || "en"}">${project.title}</strong>
+          <time datetime="${project.year}">${project.year}</time>
+          <span class="project-card__discipline" lang="en">${project.categoryLabel}</span>
         </div>
       </a>
     </article>
@@ -1698,6 +1687,7 @@ function projectDetailMarkup(project) {
           <span class="detail-back__arrow" aria-hidden="true">←</span>
           Back
         </a>
+        <span lang="${project.titleLang || "en"}">${project.title}</span>
       </div>
 
       ${detailContent}
@@ -1751,25 +1741,45 @@ function setupNavigation() {
       if (item === link) item.setAttribute("aria-current", "location");
       else item.removeAttribute("aria-current");
     });
-    if (link && matchMedia("(max-width: 900px)").matches) {
-      const nav = link.parentElement;
-      nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
-    }
   }
+
+  const toggle = document.querySelector(".filter-toggle");
+  if (toggle) {
+    const sidebar = toggle.closest(".sidebar");
+    const close = () => toggle.setAttribute("aria-expanded", "false");
+    sidebar.classList.add("has-filter");
+    toggle.addEventListener("click", () => {
+      toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+    });
+    document.addEventListener("click", event => {
+      if (!sidebar.contains(event.target)) close();
+    });
+    sidebar.addEventListener("focusout", event => {
+      if (event.relatedTarget && !sidebar.contains(event.relatedTarget)) close();
+    });
+    sidebar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        close();
+        toggle.focus();
+      }
+    });
+    window.addEventListener("pageshow", close);
+  }
+
   if (document.body.classList.contains("about")) {
     const sections = links.map(link => document.querySelector(link.hash));
     function update() {
-      const target = links.find(link => link.hash === location.hash);
-      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      const current = end ? links.length - 1 :
-        Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= offset + 8));
-      const active = target || links[current];
-      if (!active.classList.contains("is-active")) selectLink(active);
+      const top = document.querySelector(".site-header").getBoundingClientRect().bottom;
+      const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const target = sections.findIndex(section => "#" + section.id === location.hash);
+      const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= top + 2);
+      // Two destinations can share a scroll position on a tall screen.
+      const active = end && target >= current && target >= 0 ? target :
+        end && scrollY > 0 ? sections.length - 1 : Math.max(0, current);
+      if (!links[active].classList.contains("is-active")) selectLink(links[active]);
     }
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("hashchange", update);
-    window.addEventListener("pageshow", update);
+    ["scroll", "hashchange", "pageshow", "resize"].forEach(event =>
+      window.addEventListener(event, update, { passive: true }));
   } else {
     const selected = links.find(link => link.classList.contains("is-active"));
     if (selected) selectLink(selected);
@@ -1777,6 +1787,51 @@ function setupNavigation() {
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && back && !document.querySelector("dialog[open]")) back.click();
   });
+}
+
+function setupTooltips() {
+  const tools = document.querySelector(".cv-tools");
+  if (!tools) return;
+  let active;
+  function close() {
+    if (active) active.hidden = true;
+    active = null;
+  }
+  function show(tip) {
+    close();
+    active = tip;
+    tip.hidden = false;
+    tip.style.removeProperty("--shift");
+    const { left, right } = tip.getBoundingClientRect();
+    const shift = Math.max(0, 12 - left) + Math.min(0, document.documentElement.clientWidth - 12 - right);
+    tip.style.setProperty("--shift", shift + "px");
+  }
+  for (const tool of tools.children) {
+    const button = tool.querySelector("button");
+    const tip = tool.querySelector('[role="tooltip"]');
+    const dismiss = () => { if (active === tip) close(); };
+    tool.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") show(tip);
+    });
+    tool.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse") dismiss();
+    });
+    button.addEventListener("focus", () => {
+      if (button.matches(":focus-visible")) show(tip);
+    });
+    button.addEventListener("blur", dismiss);
+    button.addEventListener("click", event => {
+      if (event.pointerType === "touch" && active === tip) close();
+      else show(tip);
+    });
+  }
+  document.addEventListener("pointerdown", event => {
+    if (!tools.contains(event.target)) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") close();
+  });
+  window.addEventListener("resize", close);
 }
 
 function setupLightbox() {
@@ -1852,17 +1907,7 @@ if (typeof document === "undefined") {
   };
 } else {
   setupNavigation();
-  const title = document.querySelector(".masthead h1");
-  if (title) {
-    // Fit the live wordmark even when the visitor uses a wider fallback font.
-    new ResizeObserver(([entry]) => {
-      title.style.fontSize = "";
-      if (title.scrollWidth > entry.contentRect.width) {
-        const size = parseFloat(getComputedStyle(title).fontSize);
-        title.style.fontSize = size * entry.contentRect.width / title.scrollWidth + "px";
-      }
-    }).observe(title.parentElement);
-  }
+  setupTooltips();
   setupLightbox();
   window.addEventListener("beforeprint", renderPrintPortfolio);
 }

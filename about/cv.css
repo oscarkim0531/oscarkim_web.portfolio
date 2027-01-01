@@ -1,47 +1,105 @@
-.cv-group {
+/* One rule per row. Equal insets keep the content centered between rules. */
+.about {
+  --row-pad: var(--xl);
+  --icon: 1.4rem;
+}
+.info-section + .info-section { margin-top: var(--section) }
+.info-heading, .info-section h2 {
+  display: flex;
+  align-items: center;
+  padding-bottom: var(--lg);
+}
+.info-heading > span:last-child { color: var(--muted); font-size: var(--ui) }
+#profile h1 { padding-block: var(--xl) var(--xxl) }
+.profile-copy, .cv-group, #contact dl > div {
   display: grid;
-  grid-template-columns: 1fr 3fr;
-  gap: clamp(2rem, 4vw, 5rem);
-  border-top: 1px solid var(--line-soft);
-  padding: 1.25rem 0 2.5rem;
-  align-items: baseline;
-  break-inside: avoid;
+  grid-template-columns: var(--info-columns);
+  gap: var(--gutter);
+  align-items: center;
+  border-block-start: 1px solid var(--line-soft);
+  padding-block: var(--row-pad);
 }
-.cv-group h3 {
-  margin: 0;
-  font-size: .82rem;
-  font-weight: 400;
+.profile-copy, .cv-group:last-child, #contact dl { border-bottom: 1px solid var(--line-soft) }
+.profile-copy > p, .cv-group h3, #contact dt, .cv-group dt {
+  font: 400 var(--ui)/var(--normal) var(--sans);
 }
+.profile-copy > p, .cv-group dt, .profile-copy p + p { color: var(--muted) }
+.profile-copy > div, .cv-group :is(dd, p) {
+  max-width: 40rem;
+  line-height: var(--reading);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.profile-copy p + p { margin-top: var(--lg); word-break: normal }
 .cv-group dl > div {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--gutter);
   align-items: baseline;
-  gap: 1rem;
 }
-.cv-group dl > div + div { margin-top: .9rem }
-.cv-group dt { font-size: .8rem; font-variant-numeric: tabular-nums }
-.cv-group dd, .cv-group p {
-  font-size: clamp(.96rem, 1.18vw, 1.25rem);
-  letter-spacing: -.025em;
-  line-height: 1.55;
-  word-break: keep-all;
-}
+.cv-group dt { font-variant-numeric: tabular-nums; white-space: nowrap }
+.cv-group dd { text-wrap: balance }
+.cv-group dl > div + div { margin-top: var(--sm) }
 .cv-tools {
   display: grid;
-  grid-template-columns: repeat(12, 1.55rem);
-  gap: clamp(.85rem, 1.45vw, 1.9rem);
+  grid-template-columns: repeat(12, var(--icon));
+  gap: var(--lg);
+  align-items: center;
 }
-.cv-tools img { width: 100%; height: auto }
-@media (max-width: 1100px) {
-  .cv-tools { grid-template-columns: repeat(6, 1.55rem); gap: 1.5rem }
+.cv-tools img { width: var(--icon); height: var(--icon) }
+.cv-tools img[src*="adobe"], .cv-tools img[src*="javascript"] { transform: scale(.92) }
+.cv-tools img[src*="figma"] { transform: scale(1.08) }
+#contact dd { overflow-wrap: anywhere }
+@container (width < 40rem) {
+  .cv-tools { grid-template-columns: repeat(6, var(--icon)) }
 }
-@media (max-width: 700px) {
-  .cv-group { grid-template-columns: 1fr; gap: 1rem; padding-bottom: 2rem }
-  .cv-group dl > div { grid-template-columns: 4.2rem minmax(0, 1fr); gap: .5rem }
-  .cv-tools { gap: 1.25rem }
+@container (width < 36rem) {
+  .profile-copy, .cv-group, #contact dl > div { grid-template-columns: 1fr; gap: var(--sm) }
+  .cv-group dl > div { grid-template-columns: 4rem minmax(0, 1fr) }
+  .cv-tools { grid-template-columns: repeat(6, minmax(0, var(--icon))); gap: var(--md) }
+  .cv-tools img { object-fit: contain }
+  #profile h1 { padding-block: var(--md) var(--xl) }
 }
 @media print {
-  .cv-group { padding: .45rem 0 }
+  .about { --row-pad: .45rem; --icon: 1.15rem; --section: 1rem }
+  .cv-group { break-inside: avoid }
   .cv-group dd, .cv-group p { font-size: 10pt }
-  .cv-tools { grid-template-columns: repeat(12, 1.15rem); gap: .7rem }
+  .cv-tools { gap: .7rem }
+}
+
+/* Keep the label aligned with the first entry, including multi-line lists. */
+.cv-group { align-items: first baseline }
+.cv-group:has(.cv-tools) { align-items: start }
+.cv-group:has(.cv-tools) h3 { line-height: var(--icon) }
+.tool { position: relative }
+.tool button { display: block; padding: calc(var(--md) / 2); margin: calc(var(--md) / -2) }
+.tool [role="tooltip"] {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + var(--md));
+  left: calc(50% + var(--shift, 0px));
+  transform: translateX(-50%);
+  transition-property: none;
+  width: max-content;
+  max-width: min(17rem, 85vw);
+  padding: var(--sm) var(--md);
+  border-radius: var(--xs);
+  color: var(--paper);
+  background: var(--ink);
+  font-size: var(--ui);
+  text-align: center;
+  word-break: keep-all;
+}
+.tool [role="tooltip"]::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - var(--shift, 0px));
+  transform: translateX(-50%);
+  border: var(--xs) solid transparent;
+  border-top-color: var(--ink);
+}
+.tool [lang="ko"] { display: block; color: #ddd; font-size: var(--label) }
+@media print {
+  .tool [role="tooltip"] { display: none }
 }
