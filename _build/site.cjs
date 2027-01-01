@@ -63,7 +63,7 @@ function page({ path, tab, title, description, category, content, cover }) {
   ${cover ? `<meta property="og:image" content="${domain + cover.src}">` : ""}
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Light_Trans_110.png" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Dark_Trans_110.png" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="/style.css?v=2.0">
+  <link rel="stylesheet" href="/style.css?v=2.0">${tab === "About" ? '\n  <link rel="stylesheet" href="/about/cv.css">' : ""}
   <script defer src="/script.js?v=2.0"></script>
 </head>
 <body class="${tab.toLowerCase()}">
@@ -132,7 +132,7 @@ for (const project of projects) {
 
 page({
   path: "/about/", tab: "About", title: "About Oscar Kim",
-  description: "그래픽 디자이너 Oscar Kim 소개와 연락처",
+  description: "Oscar Kim의 프로필, CV 및 연락처",
   content: readFileSync("_build/about.html", "utf8")
 });
 
