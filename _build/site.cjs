@@ -6,8 +6,6 @@ const { categories, getVisibleProjects, projectURL, categoryURL,
 const domain = "https://graphic-syntax.com";
 const lightbox = readFileSync("_build/lightbox.html", "utf8");
 const projects = getVisibleProjects();
-const selected = ["cancellation-terms", "stratum", "after-event"]
-  .map(id => projects.find(project => project.id === id));
 const navigation = { Home: "/", Works: "/works/", About: "/about/" };
 const paths = [];
 const escape = text => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
@@ -70,7 +68,7 @@ function page({ path, tab, title, description, category, content, cover }) {
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Light_Trans_110.png" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Dark_Trans_110.png" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=3.4">
+  <link rel="stylesheet" href="/style.css?v=${tab === "Home" ? "3.5" : "3.4"}">
   <script>
     // One Adobe kit supplies both Latin families and dynamic Korean subsets.
     (function () {
@@ -115,19 +113,16 @@ function grid(items) {
 }
 
 page({
-  path: "/", tab: "Home", title: "Oscar Kim", cover: selected[0].cover,
+  path: "/", tab: "Home", title: "Oscar Kim", cover: projects.find(project => project.id === "cancellation-terms")?.cover,
   description: "서울에서 그래픽 디자인을 하는 Oscar Kim의 작업을 모은 그래픽 신택스입니다.",
   content: `<div class="masthead" lang="en">
     <h1><img src="/assets/wordmark-geometric.svg" width="1732" height="714" alt="graphic-syntax"></h1>
     <div><p>Form, Structure, and Meaning.</p><span class="micro-label">Seoul, South Korea</span></div>
   </div>
-  <section aria-labelledby="selection" lang="en">
-    <div class="selection-heading">
-      <h2 class="micro-label" id="selection">Selected Works</h2>
-      <a href="/works/">View all works ↗</a>
-    </div>
-    ${grid(selected)}
-  </section>`
+  <div class="home-intro">
+    <p lang="ko">같은 형태도 어디에 놓이고 무엇과 관계를 맺는가에 따라 다르게 읽힌다. 문자와 이미지, 그 사이의 간격과 여백은 서로의 관계 속에서 하나의 질서를 형성한다. 디자인을 한다는 것은 각각의 요소가 지닌 성질을 살피고, 그 관계를 조율하며, 전달하고자 하는 의미에 적합한 구조를 찾아가는 과정이다.</p>
+    <p lang="en">The same form can be read differently depending on where it is placed and what surrounds it. Type, images, and the spaces between them come together to form a sense of order. To design is to consider the inherent qualities of each element, refine the relationships between them, and seek a structure that best conveys the intended meaning.</p>
+  </div>`
 });
 
 for (const [key, entry] of Object.entries(categories)) {

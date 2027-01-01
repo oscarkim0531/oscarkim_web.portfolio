@@ -144,7 +144,7 @@ main:focus, .detail-project:focus { outline: none }
   overflow: auto;
   font-size: var(--ui);
 }
-.sidebar__label, .sidebar__footer-meta, .filter-toggle, .selection-heading,
+.sidebar__label, .sidebar__footer-meta, .filter-toggle,
 .info-heading, .masthead > div, .detail-toolbar {
   display: flex;
   align-items: center;
@@ -181,7 +181,7 @@ main:focus, .detail-project:focus { outline: none }
 }
 .category-link.is-active .category-link__index { color: var(--ink) }
 @media (hover: hover) {
-  .category-link:hover .category-link__name, .selection-heading a:hover,
+  .category-link:hover .category-link__name,
   #contact a:hover, .detail-back:hover, .project-card:hover .project-card__title {
     text-decoration: underline;
     text-underline-offset: .25em;
@@ -205,11 +205,14 @@ main:focus, .detail-project:focus { outline: none }
 /* Adobe maps Display 45 Light to 400 and 55 Roman to 500. */
 .masthead p { font: 400 var(--body)/var(--normal) var(--display); letter-spacing: normal }
 .masthead .micro-label { color: var(--muted) }
-.selection-heading {
-  font-size: var(--ui);
-  border-top: 1px solid var(--line);
-  padding-block: var(--lg);
+.home-intro {
+  max-width: 34em;
+  line-height: var(--reading);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
+.home-intro [lang="ko"] { word-break: keep-all }
+.home-intro [lang="en"] { margin-top: var(--xl); color: var(--muted) }
 .project-grid, .image-led-sequence, .image-led-video-list {
   display: grid;
   gap: var(--gutter);
