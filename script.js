@@ -1,12 +1,12 @@
-const CANCELLATION_ASSET_ROOT = "/2026_Graphic_Cancellation-Terms/Web-Images";
-const TEORO_ASSET_ROOT = "/2026_Branding_터로(TEORO)";
-const AFTER_EVENT_ASSET_ROOT = "/2025_Photography_After-Event/Web-Images";
-const VISUAL_DISASTER_ASSET_ROOT = "/2025_Graphic_Visual-Disaster/Web-Images";
-const STRATUM_ASSET_ROOT = "/2026_Branding_Stratum/Web-Images";
-const SCHOOL_YEAR_INBOX_ASSET_ROOT = "/2026_Editorial_A-School-Year-in-the-Inbox/Web-Images";
-const TYPOGRAPHY_MOTION_ASSET_ROOT = "/2025_Video:Motion_Typography-Motion/Web-Images";
-const FORMATIVE_COMPOSITION_ASSET_ROOT = "/2025_Video:Motion_Formative-Composition/Web-Images";
-const THE_SHAPE_OF_WATER_ASSET_ROOT = "/2025_Video:Motion_The-Shape-of-Water/Web-Images";
+const CANCELLATION_ASSET_ROOT = "/assets/projects/2026_Graphic_Cancellation-Terms";
+const TEORO_ASSET_ROOT = "/assets/projects/2026_Branding_터로(TEORO)";
+const AFTER_EVENT_ASSET_ROOT = "/assets/projects/2025_Photography_After-Event";
+const VISUAL_DISASTER_ASSET_ROOT = "/assets/projects/2025_Graphic_Visual-Disaster";
+const STRATUM_ASSET_ROOT = "/assets/projects/2026_Branding_Stratum";
+const SCHOOL_YEAR_INBOX_ASSET_ROOT = "/assets/projects/2026_Editorial_A-School-Year-in-the-Inbox";
+const TYPOGRAPHY_MOTION_ASSET_ROOT = "/assets/projects/2025_Video:Motion_Typography-Motion";
+const FORMATIVE_COMPOSITION_ASSET_ROOT = "/assets/projects/2025_Video:Motion_Formative-Composition";
+const THE_SHAPE_OF_WATER_ASSET_ROOT = "/assets/projects/2025_Video:Motion_The-Shape-of-Water";
 
 const projects = [
   {
@@ -285,7 +285,7 @@ const projects = [
     categoryLabel: "Branding",
     detailLayout: "teoro",
     cover: {
-      src: `${TEORO_ASSET_ROOT}/Web-Images/teoro-03.webp`,
+      src: `${TEORO_ASSET_ROOT}/teoro-03.webp`,
       alt: "터로의 과테말라 싱글 오리진 커피 패키지와 큐레이션 카드, 구리 드립 포트",
       width: 3200,
       height: 2560,
@@ -293,37 +293,37 @@ const projects = [
     },
     images: [
       {
-        src: `${TEORO_ASSET_ROOT}/Web-Images/teoro-01.webp`,
+        src: `${TEORO_ASSET_ROOT}/teoro-01.webp`,
         alt: "검은 배경 위에 배치된 터로의 세로형과 가로형 로고 시스템",
         width: 3200,
         height: 2560
       },
       {
-        src: `${TEORO_ASSET_ROOT}/Web-Images/teoro-02.webp`,
+        src: `${TEORO_ASSET_ROOT}/teoro-02.webp`,
         alt: "원산지 본질의 전달, 정보 전달의 직관성, 원두 로테이션 시스템을 연결한 브랜드 원칙 다이어그램",
         width: 3200,
         height: 2560
       },
       {
-        src: `${TEORO_ASSET_ROOT}/Web-Images/teoro-03.webp`,
+        src: `${TEORO_ASSET_ROOT}/teoro-03.webp`,
         alt: "터로의 과테말라 싱글 오리진 커피 패키지와 큐레이션 카드, 구리 드립 포트",
         width: 3200,
         height: 2560
       },
       {
-        src: `${TEORO_ASSET_ROOT}/Web-Images/teoro-04.webp`,
+        src: `${TEORO_ASSET_ROOT}/teoro-04.webp`,
         alt: "터로 그래픽이 적용된 커피 컵과 캐리어를 들고 있는 사람",
         width: 3200,
         height: 2560
       },
       {
-        src: `${TEORO_ASSET_ROOT}/Web-Images/teoro-05.webp`,
+        src: `${TEORO_ASSET_ROOT}/teoro-05.webp`,
         alt: "과테말라 원산지 정보와 지형 그래픽을 담은 터로 큐레이션 카드의 앞뒷면",
         width: 3200,
         height: 2560
       },
       {
-        src: `${TEORO_ASSET_ROOT}/Web-Images/teoro-06.webp`,
+        src: `${TEORO_ASSET_ROOT}/teoro-06.webp`,
         alt: "따뜻한 갈색 톤의 카페 공간에 설치된 터로 Terroir Experience 포스터",
         width: 3200,
         height: 2560
