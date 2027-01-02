@@ -68,7 +68,7 @@ function page({ path, tab, title, description, category, content, cover }) {
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Light_Trans_110.png" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/Favicon/2026_oscar.design_Profile_Dark_Trans_110.png" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=${tab === "Home" ? "3.5" : "3.4"}">
+  <link rel="stylesheet" href="/style.css?v=${tab === "Home" ? "3.6" : "3.4"}">
   <script>
     // One Adobe kit supplies both Latin families and dynamic Korean subsets.
     (function () {
@@ -102,6 +102,7 @@ function page({ path, tab, title, description, category, content, cover }) {
       ${content}
     </main>
   </div>
+  ${tab === "Home" ? '<a class="dev-entry" href="/dev/" lang="en">Dev</a>' : ""}
   ${tab === "About" ? "" : lightbox}
 </body>
 </html>`;

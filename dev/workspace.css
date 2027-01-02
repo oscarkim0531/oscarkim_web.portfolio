@@ -1,0 +1,22 @@
+body { min-height: 100dvh; display: grid; place-items: center; padding: var(--page-pad) }
+main { width: min(100%, 30rem); min-width: 0 }
+header { text-align: center; margin-bottom: var(--section) }
+.micro-label, footer, label, nav span, #error { color: var(--muted) }
+h1 { margin-top: var(--sm); font: 400 var(--title)/var(--tight) var(--display); letter-spacing: var(--display-tracking); outline: none }
+form { position: relative; max-width: 19rem; margin: auto }
+label, footer, #error { font-size: var(--ui) }
+.field, footer { display: flex; align-items: center; justify-content: space-between }
+.field { border-bottom: 1px solid var(--line) }
+.field:focus-within { border-color: var(--ink) }
+input { width: 100%; min-width: 0; padding: 0; background: transparent; border: none; outline: none; font-size: var(--lead); letter-spacing: .35em }
+.field button { min-width: 2.75rem; text-align: right; font-size: var(--lead) }
+#error { position: absolute; top: 100%; margin-top: var(--sm) }
+nav { border-top: 1px solid var(--line) }
+nav > * { display: grid; align-items: center; grid-template-columns: 2.4em 1fr auto; gap: var(--sm); padding: var(--lg) 0; border-bottom: 1px solid var(--line-soft); word-break: keep-all }
+nav span { font-size: var(--label); font-variant-numeric: tabular-nums }
+nav a span:last-child { font-size: var(--body); color: inherit }
+nav div { color: var(--muted) }
+footer { margin-top: var(--section) }
+footer a, button { display: grid; align-items: center; min-height: 2.75rem }
+nav a:hover { background: var(--paper-deep) }
+footer :is(a,button):hover { color: var(--ink); text-decoration: underline }

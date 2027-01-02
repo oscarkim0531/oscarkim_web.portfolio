@@ -955,3 +955,23 @@ body.is-lightbox-open {
     text-align: right;
   }
 }
+
+@media screen {
+  .dev-entry {
+    position: fixed;
+    right: var(--page-pad);
+    bottom: max(var(--sm), env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center end;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font-size: var(--label);
+    color: var(--muted);
+  }
+  .dev-entry:is(:hover,:focus-visible) { color: var(--ink); text-decoration: underline }
+  @media (max-width: 58rem) {
+    .home { position: relative; min-height: 100dvh }
+    .dev-entry { position: absolute }
+  }
+}
+@media print { .dev-entry { display: none } }
